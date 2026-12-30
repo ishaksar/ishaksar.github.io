@@ -1,0 +1,1 @@
+.questions.svelte-53l2uv li:where(.svelte-53l2uv){gap:var(--spacing-s-1);padding-block:var(--spacing-s-3);display:grid}.questions.svelte-53l2uv li:where(.svelte-53l2uv)+li:where(.svelte-53l2uv){border-top:2px solid var(--color-ink)}

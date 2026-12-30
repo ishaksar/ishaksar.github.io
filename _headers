@@ -1,0 +1,71 @@
+# Cloudflare Pages preview builds (one host per branch or deploy) must not be indexed.
+# The production host (the bare project domain) is not matched here, so main stays indexable.
+# Unverified until a preview is deployed: that the wildcard matches branch preview hosts.
+https://*.speeedy.pages.dev/*
+  X-Robots-Tag: noindex
+# The gmail account's project, whose production host is speeedy.app.
+https://speeedy-13e.pages.dev/*
+  X-Robots-Tag: noindex
+https://*.speeedy-13e.pages.dev/*
+  X-Robots-Tag: noindex
+
+# Every page of the site: HTTPS only, no MIME sniffing, never framed by another site. One rule
+# for the whole site rather than one per page, because Pages drops a path declared twice and a
+# repeated header name buys nothing.
+/*
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Content-Security-Policy: script-src 'self' 'sha256-FQqxUVIcnI8ypaA8FXRfdFl39BZRJVxGqPcdk6Kgf5A=' 'sha256-G7Rfjw51HlRpLs85CNIjZk4+WpGxA2lDl93QcprG7do=' 'sha256-QRCw8YsqsUSFvdQJFjdWkKBaSnBw9DwQaO2hRSLStQY=' 'sha256-s3eM7AOKreLQeM2J4jT1xHqNc3Zuatpx5DtCn6UP8ME=' 'sha256-sutqjrELTJ/76CKjmreuyUAzH31nLjtoLH0lX1Z5hOc=' 'sha256-ktqospTeHt4c9mf+dgjNq0IrFy7VAD/sqO3jHz98SKs=' 'sha256-a+8id2KlMHzqxemyxHyH8+EyavdEYVEV/zZSatG1ttY=' 'sha256-Sj+N/bvE7PYR7SV+nahLOy8p3jWsSPUpHiWtepStNPg=' 'sha256-VAiVzf3nXojraXOsjshar+I0T/jkOcw0fOhjhL/JooM=' 'sha256-9mx4JPELjNApexulPBrHjOWiAU7IqxmkwvIKO8ecs98=' 'sha256-va0s+zLc5ESsOclw3DBoEU0y9B0WVNFxbt9UYb3lWIE=' 'sha256-hsiKXfTHkHQZWePQIb5wUU41BzKO1CV6R+GqxzfYvAU=' 'sha256-mmBdMWWbVC8yGLJqFSDUUDx5fpyblngMIte1IbF6p14=' 'sha256-NLdkSgeiGVUjWA9QxaHYzztvuZ/PvlQa1+MtMqeeX5k=' 'sha256-lrrxE1N8mX9vlIgvhqUT6cfUY3ZMXkpaQ6KvZ/66Z98=' 'sha256-5jfa9QmCk8v+qgUGZYQo7x+CGU0X6WNQb1qdqmJ5Bz8=' 'sha256-9cvbY6lSzAio1XdK3qqQH5qSEsaR8F8s0gt3opOBXmw=' 'sha256-ruKBh67Ro7RykBChc0cpwBg4AGCrxL/YrpS6HjSvLeM=' 'sha256-wiSMEyIbJKaGqg7rnoPfF+hJwobAuDqIvjqgDs9xyq4=' 'sha256-EmA4IQWyatDn9n8Km7yXXZJn/lRNI1Eu4wgAKLgmQNc=' 'sha256-AMPaa/neh/PzSGv/yF/D32/F702DNjbFDYsxpRHIxpI=' 'sha256-OAb5PKUE5BUs/181ad028Rs90jMgpro8Y5Pp7w1Gtuc=' 'sha256-LIfsGuoQWUbcsRQANVJDZYJO6mlED6xuxdHHvloM02c=' 'sha256-E/MMPiyaVHolo0wM8WNQaPUkDy0BSfXNcna+xApPOxU=' 'sha256-mm+yPguEbXmn5yq/yjQgqJAhwJVbhAq6EcOIWcYfZW4=' 'sha256-0ENbRNPOB5ajKcAsHj3imyWjjtZLpVuygT/k6yTIvHg=' 'sha256-6ZzzuVDgr4ly2DS7EdyV8M1Vt8UONsqaAyy0hOjsExw=' 'sha256-wh6SdY5KqreaBK7kr5c9k0mY7OmmcI2/KYkD7Q2WvdY=' 'sha256-E/l+SOikN9RefceZ7PsMTDl0HCVDnPMyJUHk9eHa8LQ=' 'sha256-EnD630i5fjXIa0++O7G+5VnmLv2m4W42eRKc5+tSEbo=' 'wasm-unsafe-eval' https://challenges.cloudflare.com
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; media-src 'self' blob:; connect-src 'self' https://challenges.cloudflare.com https://huggingface.co https://*.hf.co https://raw.githubusercontent.com; worker-src 'self' blob:; frame-src https://challenges.cloudflare.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+
+# App routes are client-only and noindex. Robots.txt must not block them: crawlers have to
+# fetch the page to see this header and the matching <meta name="robots">.
+# /s also sends no Referer: a Share Link's text lives in the fragment, which browsers already
+# strip from referrers, so this is a second guard.
+/library
+  X-Robots-Tag: noindex
+/stats
+  X-Robots-Tag: noindex
+/training
+  X-Robots-Tag: noindex
+/training/*
+  X-Robots-Tag: noindex
+/s
+  X-Robots-Tag: noindex
+  Referrer-Policy: no-referrer
+# /move receives the 1.x pages.dev Library handoff popup (ticket 34): noindex and never COOP same-origin.
+/move
+  X-Robots-Tag: noindex
+# The 404 page, prerendered to 404.html and served for every address that matches nothing.
+/404
+  X-Robots-Tag: noindex
+# The account page, sign-in and checkout are never indexed. They are never framed either, but
+# that now comes from the site-wide rule: a second rule for the same header would be dropped.
+/account
+  X-Robots-Tag: noindex
+/account/*
+  X-Robots-Tag: noindex
+# Speeedy Classic, the frozen 1.x app at /classic/ (the `classic` package, copied into static/classic
+# at build time). It is a second copy of the app, so it is not indexed; its page says noindex too.
+/classic
+  X-Robots-Tag: noindex
+/classic/*
+  X-Robots-Tag: noindex
+
+# Cross-origin isolation, only where the on-device voice runs threaded WASM. Never on other
+# pages: handoff, checkout return and share flows need their window opener. /reader is noindex
+# here rather than in a block of its own: Pages drops a path declared twice, and with it every
+# header in both blocks (measured on speeedy.app, 2026-12-11).
+/reader
+  X-Robots-Tag: noindex
+  Cross-Origin-Opener-Policy: same-origin
+  Cross-Origin-Embedder-Policy: credentialless
+/reader/*
+  X-Robots-Tag: noindex
+  Cross-Origin-Opener-Policy: same-origin
+  Cross-Origin-Embedder-Policy: credentialless
+# A dedicated worker takes its embedder policy from its own script, so the voice worker (and
+# the WASM threads it starts from the same file) needs COEP to keep the isolation.
+/_app/immutable/workers/*
+  Cross-Origin-Embedder-Policy: credentialless

@@ -1,0 +1,1 @@
+import{n as e}from"./BdNTWipw.js";var t=((t={},n={})=>(n.locale??e(),`Voice Hours`)),n=((t,n={})=>(n.locale??e(),`${t?.used} of ${t?.limit} h used · resets ${t?.date}`)),r=((t,n={})=>(n.locale??e(),`${t?.left} h left this month.`)),i=((t={},n={})=>(n.locale??e(),`Less than half an hour left this month.`));export{t as i,r as n,n as r,i as t};

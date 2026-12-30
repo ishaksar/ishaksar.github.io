@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="en" data-theme="editorial" data-scheme="light">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<!-- On the landing page only, hooks.server.ts puts the 1.x hash route mapper here
+		     (src/lib/legacy). It must stay before every other script so it runs before analytics. -->
+		
+		<meta name="theme-color" content="#eff1f1" />
+		<link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+		<link rel="icon" href="./icons/favicon-32.png" type="image/png" sizes="32x32" />
+		<link rel="icon" href="./favicon.ico" sizes="48x48" />
+		<link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+		<link rel="manifest" href="/manifest.webmanifest" />
+		<link rel="preload" href="./fonts/archivo-wdth.woff2" as="font" type="font/woff2" crossorigin />
+		<!-- Applies the theme and light or dark before first paint inside the app; public
+		     marketing pages stay locked to the single Editorial Poster light theme so they never
+		     clash with a saved reading theme. hooks.server.ts fills the marker on app routes. -->
+		<script>
+			try {
+				const d = document.documentElement.dataset;
+				const isApp = /^(\/[a-z]{2})?\/(reader|library|stats|training|account|move|s)(\/|$)/.test(location.pathname);
+				if (!isApp) {
+					d.theme = "editorial";
+					d.scheme = "light";
+				} else {
+					
+				}
+			} catch {}
+			// The Android app (TWA), as src/lib/visit.ts detects it, so a prerendered page can hide
+			// payment UI before it hydrates (/plus). Test: test/utility-pages.test.ts.
+			try {
+				if (document.referrer.startsWith("android-app://") || sessionStorage.getItem("speeedy:twa") === "1")
+					document.documentElement.dataset.surface = "twa";
+			} catch {}
+			// The TWA marker is ?ref=twa in the address (ticket 103; the launch URL carries it, ticket 68),
+			// read apart from the tab store so a blocked sessionStorage cannot hide it.
+			try {
+				if (new URLSearchParams(location.search).get("ref") === "twa")
+					document.documentElement.dataset.surface = "twa";
+			} catch {}
+			// Marks the launch offer as running, so the prerendered home page and /plus show it
+			// before first paint and show the normal price without it. hooks.server.ts fills the
+			// marker from the shared end moment (src/lib/launch-offer.ts). Test: test/launch-offer.test.ts.
+			try {
+				if (Date.now() < 1800143999000) document.documentElement.dataset.launch = "open";
+			} catch {}
+		</script>
+		<link href="./_app/immutable/entry/start.Cj2Y1lRz.js" rel="modulepreload">
+		<link href="./_app/immutable/entry/payload.DSmR2FwN.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/CRzLMJPS.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/BcgpwCZp.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/CwD6YOV5.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/BO-Twp-p.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/DYp1SprE.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/DYrviY11.js" rel="modulepreload">
+		<link href="./_app/immutable/entry/app.C6fZ42wQ.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/BdNTWipw.js" rel="modulepreload">
+		<link href="./_app/immutable/nodes/0.BsfoZ0k3.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/DK3Fl9T5.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/Dbq-gwH7.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/DLS-gPyt.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/B8j8Kcmn.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/DwKhxBKP.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/CYZhMRdZ.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/Crsp7jtf.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/B2f7CpF9.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/D99tuiLJ.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/C4YTAc30.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/Ci4xDRzM.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/DIbGRw1g.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/BLwy-sRw.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/BZCRkVIv.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/wgJDTgH9.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/BnbbOuLX.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/oCWgDgLY.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/BobmSRr6.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/DEpt6cDk.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/BtAAlyxC.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/C0cBopt_.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/DfvCFzwB.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/BFpgk7BH.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/Cdy677v_.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/-P-nSeaJ.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/CZe0nkJe.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/BJ4QDX4x.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/BQ1SDMo2.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/AsMiquCf.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/B7YW7IWe.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/Du1v3-Ll.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/CLNybaMK.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/pZqcFdMs.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/B-Ea_JGZ.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/CsRxiWNE.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/DuIbrnof.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/C1w9LE17.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/BKvZNmkr.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/aSl9iP_8.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/C4i0MITA.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/C01DjW7L.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/DBB6rEf2.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/Dudf4o6t.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/Bcs0fwiD.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/naZDXfxt.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/Dc-vwzXe.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/IZbUMsWP.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/BOg943cQ.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/BZxYe-zZ.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/BdrkdRco.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/8pUibBCy.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/DB0SCBf5.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/Bcr6pgVc.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/DudpdslS.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/BWN2S7_s.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/6qoSjUGV.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/BKEIaSdy.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/DQQNcQHF.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/CI83QezZ.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/DT56Oylp.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/BPRVPVtL.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/G8JX6XbQ.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/q0zNhXap.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/C1VmNoiV.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/Dm1W1kL0.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/CG8xgTdo.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/weg5TvKb.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/B68yh8Sp.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/B3PkN-n9.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/C-PUWFK_.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/BxK4ykEF.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/BilSrUhG.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/BEKHlXB3.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/BAhGNlCZ.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/zT_o_iRL.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/3kwZuzwO.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/B_0RHQP-.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/B_guGZdh.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/DOH7K3wl.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/CK34s8Ep.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/B2QnhawT.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/dcU_Zrqy.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/DdtwqhH1.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/BBhV3pFH.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/CLFsUvd4.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/5YSGtKvT.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/DXOeoHzc.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/DCDs7MQL.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/D06OfJi1.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/Bbckae6h.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/B5Gx20dh.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/r1GEXhaP.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/B7Tatj4b.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/BnagqlHU.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/CUoc0WSs.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/Dn8g0NdF.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/DuKEU5BT.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/DwJw9n-1.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/D8l8gVpm.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/BALKbNhb.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/DTDfHWv5.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/CSmbxyMR.js" rel="modulepreload">
+		<link href="./_app/immutable/nodes/32.CPMYeiI7.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/5hBV2xzy.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/F_Tg5EzD.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/CujB26FE.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/9orQ3Pg1.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/DRgbVQgD.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/DF-Z7vsL.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/CP9hBK5G.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/qXOEpzM1.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/C5t8uNPB.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/KD5VoSmd.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/C0tKdET5.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/D9EelYU3.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/7rSdueqM.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/CyCXc0L_.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/3bmQD4I_.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/e1WHsiXY.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/DwhCx7Qh.js" rel="modulepreload">
+		<!--1mw5or0--><meta name="description" content="Open a PDF and speed read it word by word or with a guided highlight. The file never leaves your device. Free, no account, works offline."/> <link rel="canonical" href="https://speeedy.app/pdf-speed-reader"/> <meta property="og:type" content="website"/> <meta property="og:site_name" content="Speeedy"/> <meta property="og:title" content="PDF Speed Reader, Free Online, No Upload | Speeedy"/> <meta property="og:description" content="Open a PDF and speed read it word by word or with a guided highlight. The file never leaves your device. Free, no account, works offline."/> <meta property="og:url" content="https://speeedy.app/pdf-speed-reader"/> <meta property="og:image" content="https://speeedy.app/og-image.png"/> <meta property="og:image:width" content="1200"/> <meta property="og:image:height" content="630"/> <meta property="og:image:alt" content="The Speeedy wordmark on a pale background, with a red vertical line through it."/> <meta name="twitter:card" content="summary_large_image"/><!----><!--zmyqqg--><!----><script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is my PDF uploaded anywhere?","acceptedAnswer":{"@type":"Answer","text":"No. The PDF is opened and read in your browser, on your device. Speeedy has no server that receives what you read."}},{"@type":"Question","name":"Why does my PDF say it is a scan?","acceptedAnswer":{"@type":"Answer","text":"Because it holds pictures of pages rather than text. Speeedy does not do OCR (text recognition). Run the file through an OCR tool first, or paste the text if you have it."}},{"@type":"Question","name":"Is it free?","acceptedAnswer":{"@type":"Answer","text":"Yes. PDF import, the reader, your local Library, browser voices and the on-device Kokoro voice are free. No account needed. Plus adds sync across devices and Server Voices."}}]}</script><!----><!----><title>PDF Speed Reader, Free Online, No Upload | Speeedy</title>
+		<link href="./_app/immutable/assets/Icon.DWahk0DO.css" rel="stylesheet">
+		<link href="./_app/immutable/assets/FeedbackButton.Bz0VPF_W.css" rel="stylesheet">
+		<link href="./_app/immutable/assets/ColourRow.DdkF-DO6.css" rel="stylesheet">
+		<link href="./_app/immutable/assets/0.CylggABa.css" rel="stylesheet">
+		<link href="./_app/immutable/assets/PasteBox.BtvAOUnn.css" rel="stylesheet">
+		<link href="./_app/immutable/assets/PacerView.DJm2-8F0.css" rel="stylesheet">
+		<link href="./_app/immutable/assets/RsvpView.OYvs_vSr.css" rel="stylesheet">
+		<link href="./_app/immutable/assets/SearchPage.b0nLcQXF.css" rel="stylesheet">
+	</head>
+	<body data-sveltekit-preload-data="hover">
+		<div style="display: contents"><!--[--><!--[--><!--[0--><!--[--><a class="absolute left-gutter top-s-1 z-10 -translate-y-24 bg-ink px-s-2 py-s-1 text-paper focus:translate-y-0" href="#main">Skip to content</a> <header class="flex flex-wrap items-center justify-between gap-x-s-2 px-gutter py-s-2 max-[400px]:gap-x-s-1"><a href="/" class="wordmark inline-flex min-h-11 items-center" aria-label="Speeedy"><svg xmlns="http://www.w3.org/2000/svg" width="102" height="28" aria-hidden="true" focusable="false" viewBox="-10 -900 4370 1200"><g transform="scale(1 -1)"><path transform="translate(0 0)" d="M371.358154296875 -12Q303.553955078125 -12 244.2225341796875 -1.04345703125Q184.89111328125 9.9130859375 139.8748779296875 35.641357421875Q94.858642578125 61.36962890625 69.1575927734375 105.5Q43.45654296875 149.63037109375 43.45654296875 215.206298828125Q43.45654296875 218.119384765625 43.5706787109375 222.1900634765625Q43.684814453125 226.2607421875 44.45654296875 230.032470703125H235.6513671875Q234.879638671875 226.489013671875 234.7655029296875 222.532470703125Q234.6513671875 218.575927734375 234.6513671875 215.34765625Q234.6513671875 184.662841796875 249.792724609375 166.9508056640625Q264.93408203125 149.23876953125 292.8309326171875 142.140869140625Q320.727783203125 135.04296875 356.6083984375 135.04296875Q373.402099609375 135.04296875 389.641357421875 136.3419189453125Q405.880615234375 137.640869140625 419.750244140625 141.2822265625Q433.619873046875 144.923583984375 444.4622802734375 151.1790771484375Q455.3046875 157.4345703125 461.1905517578125 166.9617919921875Q467.076416015625 176.489013671875 467.076416015625 189.945556640625Q467.076416015625 211.228271484375 449.84814453125 224.054443359375Q432.619873046875 236.880615234375 403.2774658203125 246.02197265625Q373.93505859375 255.163330078125 337.3643798828125 262.9622802734375Q300.793701171875 270.76123046875 261.4512939453125 280.6036376953125Q222.10888671875 290.446044921875 185.5382080078125 305.5601806640625Q148.967529296875 320.67431640625 119.6251220703125 343.8319091796875Q90.28271484375 366.989501953125 73.054443359375 402.032958984375Q55.826171875 437.076416015625 55.826171875 486.3916015625Q55.826171875 543.65234375 79.7989501953125 584.28271484375Q103.771728515625 624.9130859375 145.902099609375 650.3424072265625Q188.032470703125 675.771728515625 242.2769775390625 687.6575927734375Q296.521484375 699.54345703125 357.06494140625 699.54345703125Q417.467041015625 699.54345703125 470.597412109375 687.271728515625Q523.727783203125 675 564.58642578125 649.3424072265625Q605.445068359375 623.684814453125 628.76025390625 584.2554931640625Q652.075439453125 544.826171875 652.84716796875 490.510986328125V478.510986328125H463.65234375V483.880615234375Q463.65234375 504.3916015625 452.7120361328125 521.3046875Q441.771728515625 538.2177734375 419.532470703125 548.446044921875Q397.293212890625 558.67431640625 363.010498046875 558.67431640625Q329.58642578125 558.67431640625 306.4613037109375 552.1036376953125Q283.336181640625 545.532958984375 271.73828125 533.663330078125Q260.140380859375 521.793701171875 260.140380859375 507.054443359375Q260.140380859375 486.684814453125 277.36865234375 473.54345703125Q294.596923828125 460.402099609375 323.9393310546875 451.489013671875Q353.28173828125 442.575927734375 389.8524169921875 434.89111328125Q426.423095703125 427.206298828125 465.7655029296875 418.021484375Q505.10791015625 408.836669921875 541.6785888671875 394.6083984375Q578.249267578125 380.380126953125 607.5916748046875 357.880126953125Q636.93408203125 335.380126953125 654.162353515625 302.380126953125Q671.390625 269.380126953125 671.390625 221.836669921875Q671.390625 138.662841796875 632.34716796875 87.032470703125Q593.3037109375 35.402099609375 525.488525390625 11.7010498046875Q457.67333984375 -12 371.358154296875 -12Z" class="ink svelte-uii1xa"></path><path transform="translate(679 0)" d="M61.9130859375 -191.521484375V527.54345703125H209.988525390625L225.390625 453.684814453125H232.390625Q259.93408203125 499.315185546875 301.162353515625 519.4293212890625Q342.390625 539.54345703125 393.390625 539.54345703125Q462.249267578125 539.54345703125 511.4503173828125 509.3858642578125Q560.6513671875 479.228271484375 586.923095703125 417.8424072265625Q613.19482421875 356.45654296875 613.19482421875 262.771728515625Q613.19482421875 170.315185546875 586.8089599609375 109.315185546875Q560.423095703125 48.315185546875 511.4503173828125 18.1575927734375Q462.4775390625 -12 394.988525390625 -12Q365.162353515625 -12 337.8634033203125 -5.54345703125Q310.564453125 0.9130859375 288.336181640625 15.097900390625Q266.10791015625 29.28271484375 250.10791015625 50.967529296875H243.336181640625V-191.521484375ZM336.869140625 125.41259765625Q371.06494140625 125.41259765625 391.7769775390625 139.4398193359375Q412.489013671875 153.467041015625 421.673828125 179.4345703125Q430.858642578125 205.402099609375 430.858642578125 241.880615234375V285.97802734375Q430.858642578125 322.684814453125 421.673828125 348.7664794921875Q412.489013671875 374.84814453125 391.7769775390625 388.489501953125Q371.06494140625 402.130859375 336.869140625 402.130859375Q303.58642578125 402.130859375 282.488525390625 386.2177734375Q261.390625 370.3046875 251.5916748046875 342.293701171875Q241.792724609375 314.28271484375 241.792724609375 278.2607421875V250.054443359375Q241.792724609375 223.402099609375 247.249267578125 200.619384765625Q252.705810546875 177.836669921875 264.118896484375 161.0811767578125Q275.531982421875 144.32568359375 293.7874755859375 134.869140625Q312.04296875 125.41259765625 336.869140625 125.41259765625Z" class="ink svelte-uii1xa"></path><path transform="translate(1299 0)" d="M332.67333984375 -12Q240.184326171875 -12 173.7659912109375 17.5Q107.34765625 47 72.0162353515625 108.0Q36.684814453125 169 36.684814453125 263.771728515625Q36.684814453125 357.228271484375 71.63037109375 418.1141357421875Q106.575927734375 479 170.6790771484375 509.271728515625Q234.7822265625 539.54345703125 323.41259765625 539.54345703125Q414.075439453125 539.54345703125 477.1513671875 510.271728515625Q540.227294921875 481 573.1728515625 420.45654296875Q606.118408203125 359.9130859375 606.118408203125 265.141357421875V230.684814453125H218.792724609375Q219.249267578125 191.71728515625 230.3199462890625 164.0052490234375Q241.390625 136.293212890625 265.8037109375 122.1083984375Q290.216796875 107.923583984375 329.814697265625 107.923583984375Q355.901611328125 107.923583984375 374.7440185546875 113.923583984375Q393.58642578125 119.923583984375 405.8853759765625 130.880126953125Q418.184326171875 141.836669921875 423.9832763671875 156.97802734375Q429.7822265625 172.119384765625 429.7822265625 190.173828125H606.118408203125Q606.118408203125 142.489013671875 588.2325439453125 104.71728515625Q570.3466796875 66.945556640625 535.3739013671875 41.0162353515625Q500.401123046875 15.0869140625 449.5262451171875 1.54345703125Q398.6513671875 -12 332.67333984375 -12ZM220.02099609375 322.858642578125H422.010498046875Q422.010498046875 346.597900390625 415.6680908203125 364.5816650390625Q409.32568359375 382.5654296875 397.369140625 394.8643798828125Q385.41259765625 407.163330078125 368.3419189453125 413.2774658203125Q351.271240234375 419.3916015625 329.58642578125 419.3916015625Q295.216796875 419.3916015625 272.1895751953125 407.93505859375Q249.162353515625 396.478515625 236.705810546875 375.2664794921875Q224.249267578125 354.054443359375 220.02099609375 322.858642578125Z" class="pivot svelte-uii1xa"></path><path transform="translate(1912 0)" d="M332.67333984375 -12Q240.184326171875 -12 173.7659912109375 17.5Q107.34765625 47 72.0162353515625 108.0Q36.684814453125 169 36.684814453125 263.771728515625Q36.684814453125 357.228271484375 71.63037109375 418.1141357421875Q106.575927734375 479 170.6790771484375 509.271728515625Q234.7822265625 539.54345703125 323.41259765625 539.54345703125Q414.075439453125 539.54345703125 477.1513671875 510.271728515625Q540.227294921875 481 573.1728515625 420.45654296875Q606.118408203125 359.9130859375 606.118408203125 265.141357421875V230.684814453125H218.792724609375Q219.249267578125 191.71728515625 230.3199462890625 164.0052490234375Q241.390625 136.293212890625 265.8037109375 122.1083984375Q290.216796875 107.923583984375 329.814697265625 107.923583984375Q355.901611328125 107.923583984375 374.7440185546875 113.923583984375Q393.58642578125 119.923583984375 405.8853759765625 130.880126953125Q418.184326171875 141.836669921875 423.9832763671875 156.97802734375Q429.7822265625 172.119384765625 429.7822265625 190.173828125H606.118408203125Q606.118408203125 142.489013671875 588.2325439453125 104.71728515625Q570.3466796875 66.945556640625 535.3739013671875 41.0162353515625Q500.401123046875 15.0869140625 449.5262451171875 1.54345703125Q398.6513671875 -12 332.67333984375 -12ZM220.02099609375 322.858642578125H422.010498046875Q422.010498046875 346.597900390625 415.6680908203125 364.5816650390625Q409.32568359375 382.5654296875 397.369140625 394.8643798828125Q385.41259765625 407.163330078125 368.3419189453125 413.2774658203125Q351.271240234375 419.3916015625 329.58642578125 419.3916015625Q295.216796875 419.3916015625 272.1895751953125 407.93505859375Q249.162353515625 396.478515625 236.705810546875 375.2664794921875Q224.249267578125 354.054443359375 220.02099609375 322.858642578125Z" class="ink svelte-uii1xa"></path><path transform="translate(2525 0)" d="M332.67333984375 -12Q240.184326171875 -12 173.7659912109375 17.5Q107.34765625 47 72.0162353515625 108.0Q36.684814453125 169 36.684814453125 263.771728515625Q36.684814453125 357.228271484375 71.63037109375 418.1141357421875Q106.575927734375 479 170.6790771484375 509.271728515625Q234.7822265625 539.54345703125 323.41259765625 539.54345703125Q414.075439453125 539.54345703125 477.1513671875 510.271728515625Q540.227294921875 481 573.1728515625 420.45654296875Q606.118408203125 359.9130859375 606.118408203125 265.141357421875V230.684814453125H218.792724609375Q219.249267578125 191.71728515625 230.3199462890625 164.0052490234375Q241.390625 136.293212890625 265.8037109375 122.1083984375Q290.216796875 107.923583984375 329.814697265625 107.923583984375Q355.901611328125 107.923583984375 374.7440185546875 113.923583984375Q393.58642578125 119.923583984375 405.8853759765625 130.880126953125Q418.184326171875 141.836669921875 423.9832763671875 156.97802734375Q429.7822265625 172.119384765625 429.7822265625 190.173828125H606.118408203125Q606.118408203125 142.489013671875 588.2325439453125 104.71728515625Q570.3466796875 66.945556640625 535.3739013671875 41.0162353515625Q500.401123046875 15.0869140625 449.5262451171875 1.54345703125Q398.6513671875 -12 332.67333984375 -12ZM220.02099609375 322.858642578125H422.010498046875Q422.010498046875 346.597900390625 415.6680908203125 364.5816650390625Q409.32568359375 382.5654296875 397.369140625 394.8643798828125Q385.41259765625 407.163330078125 368.3419189453125 413.2774658203125Q351.271240234375 419.3916015625 329.58642578125 419.3916015625Q295.216796875 419.3916015625 272.1895751953125 407.93505859375Q249.162353515625 396.478515625 236.705810546875 375.2664794921875Q224.249267578125 354.054443359375 220.02099609375 322.858642578125Z" class="ink svelte-uii1xa"></path><path transform="translate(3138 0)" d="M256.489013671875 -12Q187.858642578125 -12 138.54345703125 18.1575927734375Q89.228271484375 48.315185546875 62.95654296875 109.7010498046875Q36.684814453125 171.0869140625 36.684814453125 264.771728515625Q36.684814453125 357.45654296875 63.0706787109375 418.3424072265625Q89.45654296875 479.228271484375 138.54345703125 509.3858642578125Q187.63037109375 539.54345703125 254.89111328125 539.54345703125Q284.71728515625 539.54345703125 312.0162353515625 532.7010498046875Q339.315185546875 525.858642578125 361.9293212890625 511.673828125Q384.54345703125 497.489013671875 399.771728515625 475.80419921875H406.54345703125V724.54345703125H587.966552734375V0H439.89111328125L426.80419921875 73.858642578125H419.80419921875Q392.489013671875 29.771728515625 350.3748779296875 8.8858642578125Q308.2607421875 -12 256.489013671875 -12ZM313.010498046875 125.41259765625Q346.521484375 125.41259765625 367.5052490234375 141.32568359375Q388.489013671875 157.23876953125 398.2879638671875 185.1356201171875Q408.0869140625 213.032470703125 408.0869140625 248.826171875V277.2607421875Q408.0869140625 303.9130859375 402.63037109375 326.8099365234375Q397.173828125 349.706787109375 385.7607421875 366.4622802734375Q374.34765625 383.2177734375 356.0921630859375 392.67431640625Q337.836669921875 402.130859375 313.010498046875 402.130859375Q278.814697265625 402.130859375 258.1026611328125 388.1036376953125Q237.390625 374.076416015625 228.205810546875 347.9947509765625Q219.02099609375 321.9130859375 219.02099609375 285.206298828125V241.10888671875Q219.02099609375 204.63037109375 228.205810546875 178.662841796875Q237.390625 152.6953125 258.1026611328125 139.053955078125Q278.814697265625 125.41259765625 313.010498046875 125.41259765625Z" class="ink svelte-uii1xa"></path><path transform="translate(3758 0)" d="M151.206298828125 -203.6083984375Q114.97802734375 -203.6083984375 86.575927734375 -198.1083984375Q58.173828125 -192.6083984375 42.826171875 -186.97802734375V-75.28271484375H117.34765625Q149.15185546875 -75.28271484375 168.2225341796875 -62.7392578125Q187.293212890625 -50.19580078125 196.9617919921875 -32.7392578125Q206.63037109375 -15.28271484375 210 0L1.141357421875 527.54345703125H195.510009765625L265.727783203125 304.869140625Q271.184326171875 289.41259765625 278.2984619140625 264.184326171875Q285.41259765625 238.9560546875 293.0267333984375 212.6136474609375Q300.640869140625 186.271240234375 305.640869140625 165.814697265625H312.184326171875Q316.184326171875 180.04296875 320.7984619140625 198.271240234375Q325.41259765625 216.49951171875 330.5267333984375 236.1136474609375Q335.640869140625 255.727783203125 340.869140625 273.184326171875Q346.097412109375 290.640869140625 349.32568359375 303.869140625L411.575927734375 527.54345703125H591.140380859375L405.879638671875 18.510986328125Q388.564453125 -28.89111328125 366.9775390625 -69.5921630859375Q345.390625 -110.293212890625 316.26025390625 -140.4508056640625Q287.1298828125 -170.6083984375 246.684326171875 -187.1083984375Q206.23876953125 -203.6083984375 151.206298828125 -203.6083984375Z" class="ink svelte-uii1xa"></path><rect x="1589.401611328125" y="609.54345703125" width="62" height="290.45654296875" class="pivot svelte-uii1xa"></rect><rect x="1589.401611328125" y="-300" width="62" height="218" class="pivot svelte-uii1xa"></rect></g></svg><!----></a> <div class="flex flex-wrap items-center gap-s-4 max-[860px]:gap-s-2 max-[400px]:gap-s-1"><nav aria-label="Main" class="label flex items-center gap-s-4 max-[860px]:gap-s-2"><!--[--><a href="/reader" class="inline-flex min-h-11 items-center no-underline hover:underline aria-[current]:underline max-[860px]:hidden">Reader</a><a href="/library" class="inline-flex min-h-11 items-center no-underline hover:underline aria-[current]:underline ">Library</a><a href="/stats" class="inline-flex min-h-11 items-center no-underline hover:underline aria-[current]:underline max-[860px]:hidden">Stats</a><a href="/training" class="inline-flex min-h-11 items-center no-underline hover:underline aria-[current]:underline max-[860px]:hidden">Training</a><a href="/plus" class="inline-flex min-h-11 items-center no-underline hover:underline aria-[current]:underline max-[860px]:hidden">Plus</a><a href="/support" class="inline-flex min-h-11 items-center no-underline hover:underline aria-[current]:underline max-[860px]:hidden">Support</a><!--]--></nav> <!--[-1--><!--]--></div></header> <!--[-1--><!--]--> <!--[-1--><!--]--><!----> <main id="main" class="pb-s-6" data-enter=""><!--[--><!--[-1--><!--[--><!----> <section class="page-column pt-s-5 pb-s-5"><h1 class="headline enter">Speed read a PDF.</h1> <div><p class="lead max-w-[34ch]">Open a PDF and read it one word at a time. The file is read in your browser and never uploaded.</p> <div class="mt-s-4 grid max-w-[40rem] gap-s-3"><div class="speeedy-look live svelte-rbg9gg" data-testid="live-demo"><div class="screen svelte-1l1pyrk" aria-hidden="true"><section class="stage svelte-vvb5m7" data-testid="demo-stage" data-surface="" aria-label="Reading position" style="--aid-size: 1; --aid-weight: 600; --aid-spacing: 0em; --offset: 0cqi; --fade: 80ms; --aid-quote: var(--reading-quote); --aid-aside: var(--reading-aside)"><div class="track svelte-vvb5m7"><!--[-1--><!--]--> <p class="word svelte-vvb5m7" dir="auto" data-testid="demo-word" data-guides=""><span class="side before svelte-vvb5m7" data-part="before">W</span><span class="pivot svelte-vvb5m7" data-part="pivot">o</span><span class="side after svelte-vvb5m7" data-part="after">rds</span></p> <!--[-1--><!--]--></div> <!--[-1--><!--]--> <!--[-1--><!--]--></section> <!--[-1--><!--]--><!----></div><!----> <!--[-1--><!--]--></div><!----> <section data-testid="paste-box" aria-label="Paste or drop your text"><form class="svelte-1imju5b"><label for="paste-text" class="label block">Text to read</label> <textarea id="paste-text" class="mt-s-1 block min-h-40 w-full border-2 border-ink bg-paper p-s-2 text-ink placeholder:text-ink-3 svelte-1imju5b" placeholder="Paste or type the text you want to read."></textarea> <!--[-1--><!--]--> <div class="mt-s-3 flex flex-wrap items-center gap-s-2"><button type="submit" class="button-primary svelte-1imju5b" disabled="">Start</button> <label class="segment file inline-flex items-center border-2 border-ink svelte-1imju5b">Choose a file <input type="file" class="sr-only"/></label> <!--[-1--><!--]--></div> <p class="caption mt-s-2 text-ink-2">Or drop a file on this panel.</p></form></section><!----> <!--[-1--><!--]--></div></div></section> <section class="page-column pb-s-4"><h2 class="title rule-heavy pt-s-4">What opens.</h2> <div class="max-w-[60ch] space-y-s-2"><p>A PDF that holds text opens: the kind where you can select and copy words in a PDF viewer. Speeedy reads the text in page order, one column after the other when a page has columns.</p> <ul class="list-disc space-y-s-1 pl-s-3"><li>Page numbers, and headers or footers that repeat from page to page, are left out so they do not cut into a sentence.</li> <li>Most words split by a hyphen at the end of a line are joined back together.</li> <li>Images are not read, only text.</li></ul><!----></div></section><!----> <section class="page-column pb-s-4"><h2 class="title rule-heavy pt-s-4">A scanned PDF.</h2> <div class="max-w-[60ch] space-y-s-2"><p>A scan is a set of pictures of pages, with no text in it. Speeedy checks for this and stops with a message: “This PDF is a scan: it holds pictures of pages, not text. Paste the text instead.” Speeedy does not do OCR (text recognition).</p> <p>What to do: run the file through an OCR tool, which turns the pictures into text, then open the result here. If you already have the text somewhere else, paste it into the box above.</p><!----></div></section><!----> <section class="page-column pb-s-4"><h2 class="title rule-heavy pt-s-4">Locked PDFs.</h2> <div class="max-w-[60ch] space-y-s-2"><p>A PDF locked with a password, or otherwise protected, does not open. Speeedy does not remove locks, so use a copy without one.</p><!----></div></section><!----> <section class="page-column pb-s-4"><h2 class="title rule-heavy pt-s-4">Size and time.</h2> <div class="max-w-[60ch] space-y-s-2"><p>Files up to 100 MB open. If reading a PDF takes more than 3 minutes, Speeedy stops and says so.</p><!----></div></section><!----> <section class="page-column pb-s-4"><h2 class="title rule-heavy pt-s-4">For course readings.</h2> <div class="max-w-[60ch] space-y-s-2"><p>If your readings come as PDFs, open one here and read it at a pace you choose. If you lose the thread, go back a sentence or a paragraph.</p><!----></div></section><!----> <section class="page-column pb-s-4"><h2 class="title rule-heavy pt-s-4">Questions.</h2> <div class="max-w-[60ch] space-y-s-3"><!--[--><div class="space-y-s-1"><h3 class="label">Is my PDF uploaded anywhere?</h3> <p>No. The PDF is opened and read in your browser, on your device. Speeedy has no server that receives what you read.</p></div><div class="space-y-s-1"><h3 class="label">Why does my PDF say it is a scan?</h3> <p>Because it holds pictures of pages rather than text. Speeedy does not do OCR (text recognition). Run the file through an OCR tool first, or paste the text if you have it.</p></div><div class="space-y-s-1"><h3 class="label">Is it free?</h3> <p>Yes. PDF import, the reader, your local Library, browser voices and the on-device Kokoro voice are free. No account needed. Plus adds sync across devices and Server Voices.</p></div><!--]--></div></section><!----><!----> <!--[0--><section class="page-column pb-s-4"><h2 class="title rule-heavy pt-s-4">More to read.</h2> <div class="max-w-[60ch] space-y-s-2"><ul class="space-y-s-1"><!--[--><li><a class="underline" href="/epub-speed-reader">EPUB speed reader</a></li><li><a class="underline" href="/docx-speed-reader">Word document speed reader</a></li><li><a class="underline" href="/rsvp-reader">RSVP reader</a></li><li><a class="underline" href="/text-to-speech-reader">Text to speech reader</a></li><!--]--></ul><!----></div></section><!--]--><!--]--><!--]--><!--]--><!----></main> <div role="status"><!--[-1--><!--]--></div><!----> <!--[0--><footer class="page-column mt-s-5 pb-s-4 wrap-anywhere"><div class="rule-heavy grid gap-s-3 pt-s-4"><!--[0--><nav aria-label="Guides" class="grid grid-cols-1 gap-s-3 sm:grid-cols-2"><!--[--><div><h2 id="guides-read" class="caption text-ink-2">Read with Speeedy</h2> <ul class="mt-s-1 grid gap-s-1" aria-labelledby="guides-read"><!--[--><li><a class="underline" href="/rsvp-reader">RSVP reader</a></li><li><a class="underline" href="/pdf-speed-reader" aria-current="page">PDF speed reader</a></li><li><a class="underline" href="/epub-speed-reader">EPUB speed reader</a></li><li><a class="underline" href="/docx-speed-reader">Word document speed reader</a></li><li><a class="underline" href="/text-to-speech-reader">Text to speech reader</a></li><li><a class="underline" href="/adhd-reading-tool">ADHD reading tool</a></li><li><a class="underline" href="/reading-speed-test">Reading speed test</a></li><li><a class="underline" href="/spreeder-alternative">Spreeder alternative</a></li><!--]--></ul></div><div><h2 id="guides-learn" class="caption text-ink-2">Learn</h2> <ul class="mt-s-1 grid gap-s-1" aria-labelledby="guides-learn"><!--[--><li><a class="underline" href="/learn">All articles</a></li><li><a class="underline" href="/learn/what-is-rsvp">What is RSVP?</a></li><li><a class="underline" href="/learn/how-to-read-faster">How to read faster.</a></li><li><a class="underline" href="/learn/optimal-recognition-point">What is the Optimal Recognition Point?</a></li><li><a class="underline" href="/learn/average-reading-speed">Average reading speed.</a></li><!--]--></ul></div><!--]--></nav><!--]--> <!--[0--><!--$s1--><!--[0--><div class="newsletter" data-variant="compact"><h2 class="label" id="s1-heading">A note from the author.</h2> <form method="post" action="/api/newsletter" aria-label="Newsletter"><!--[0--><div class="fields"><div class="field"><label class="label" for="s1-email">Email address</label> <input id="s1-email" class="paste-field" type="email" name="email" autocomplete="email" required="" value=""/></div> <button class="button-primary compact" type="submit">Subscribe</button></div> <label class="check caption"><input type="checkbox" name="building"/> <span>What I'm building: also send me notes on the author's other projects</span></label> <div class="trap" aria-hidden="true"><input type="text" name="website" tabindex="-1" autocomplete="off" value=""/></div> <p class="caption promise">About once a month, never more. You confirm by email first. No tracking pixels, no tracked links. One click unsubscribes.</p><!--]--> <div aria-live="polite"><!--[-1--><!--]--></div> <!--[-1--><!--]--></form></div> <style>
+	.newsletter {
+		display: grid;
+		gap: var(--spacing-s-2);
+	}
+	form {
+		display: grid;
+		gap: var(--spacing-s-2);
+		/* Not in `ch`: the form is as wide in every Theme's face. */
+		max-width: 36rem;
+	}
+	.fields {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: flex-end;
+		gap: var(--spacing-s-2);
+	}
+	.field {
+		display: grid;
+		gap: 4px;
+		flex: 1 1 min(16rem, 100%);
+		min-width: 0;
+	}
+	.paste-field {
+		min-width: 0;
+		width: 100%;
+		min-height: 52px;
+		padding: var(--spacing-s-1) var(--spacing-s-2);
+		background: var(--color-paper);
+		color: var(--color-ink);
+		border: 2px solid var(--color-ink);
+		border-radius: 0;
+		font: inherit;
+	}
+	.compact {
+		min-height: 52px;
+		cursor: pointer;
+	}
+	.compact:disabled {
+		background: var(--color-paper-2);
+		color: var(--color-ink-3);
+		cursor: default;
+	}
+	.check {
+		display: flex;
+		align-items: flex-start;
+		gap: var(--spacing-s-1);
+		min-height: 44px;
+		cursor: pointer;
+	}
+	.check input {
+		flex: none;
+		width: 24px;
+		height: 24px;
+		margin: 0;
+		accent-color: var(--color-ink);
+	}
+	.promise {
+		color: var(--color-ink-2);
+	}
+	/* Off the page and out of the tab order, not display: none, which bots skip. */
+	.trap {
+		position: absolute;
+		left: -10000px;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+	}
+</style><!--]--><!--]--> <div class="flex flex-wrap items-center gap-s-2"><!--[-1--><button type="button" class="open label svelte-1cd72qi" aria-haspopup="dialog">Send feedback</button><!--]--> <!--[-1--><!--]--><!----> <a class="underline" href="/plus">Plus</a> <a class="underline" href="/support">Support</a> <!--[-1--><!--]--></div></div></footer><!--]--><!--]--><!--]--><!--]--><!----> <!--[-1--><!--]--><!--]-->
+			
+			<script>
+				{
+					__sveltekit_e39rxv = {
+						base: new URL(".", location).pathname.slice(0, -1),
+						version: "1798664496925"
+					};
+
+					const element = document.currentScript.parentElement;
+
+					import("./_app/immutable/entry/start.Cj2Y1lRz.js").then(async (kit) => {
+						kit.init(__sveltekit_e39rxv);
+						const app = await import("./_app/immutable/entry/app.C6fZ42wQ.js");
+						kit.start(app, element, {
+							node_ids: [0, 32],
+							data: [null,null],
+							form: null,
+							error: null
+						});
+					});
+
+					if ('serviceWorker' in navigator) {
+						const script_url = './service-worker.js';
+						const policy = globalThis?.window?.trustedTypes?.createPolicy(
+							'sveltekit-trusted-url',
+							{ createScriptURL(url) { return url; } }
+						);
+						const sanitised = policy?.createScriptURL(script_url) ?? script_url;
+						addEventListener('load', function () {
+							navigator.serviceWorker.register(sanitised, { type: 'module' });
+						});
+					}
+				}
+			</script>
+		</div>
+	</body>
+</html>

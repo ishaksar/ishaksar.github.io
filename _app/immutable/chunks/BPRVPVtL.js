@@ -1,0 +1,1 @@
+import{n as e}from"./BdNTWipw.js";var t=((t={},n={})=>(n.locale??e(),`Checkout opens soon.`)),n=((t={},n={})=>(n.locale??e(),`Leave your email below and we will tell you when it opens.`));export{t as n,n as t};

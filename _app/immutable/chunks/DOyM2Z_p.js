@@ -1,0 +1,1 @@
+import{r as e}from"./Bbckae6h.js";import{n as t}from"./BJzMhjlW.js";async function n(n,r={}){await t().addTrainingResult({kind:`lesson`,scores:{lesson:n,...r}}),e(`lesson_finished`,{lesson:n})}export{n as t};

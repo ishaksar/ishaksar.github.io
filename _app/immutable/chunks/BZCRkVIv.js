@@ -1,0 +1,1 @@
+import{n as e}from"./BdNTWipw.js";var t=((t={},n={})=>(n.locale??e(),`Something went wrong on our side. Try again in a minute.`)),n=((t={},n={})=>(n.locale??e(),`Too many tries for now. Wait 15 minutes, then try again.`));export{t as n,n as t};

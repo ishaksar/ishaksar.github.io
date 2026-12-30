@@ -1,0 +1,1 @@
+function e(e,t){let n=new Intl.DateTimeFormat(`en-CA`,{...t?{timeZone:t}:{},year:`numeric`,month:`2-digit`,day:`2-digit`}).formatToParts(e),r=e=>n.find(t=>t.type===e)?.value??``;return`${r(`year`)}-${r(`month`)}-${r(`day`)}`}function t(e,t){let[n,r,i]=e.split(`-`).map(Number);return new Date(Date.UTC(n,r-1,i+t)).toISOString().slice(0,10)}export{t as n,e as t};

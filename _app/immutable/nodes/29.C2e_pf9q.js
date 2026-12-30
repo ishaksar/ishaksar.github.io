@@ -1,0 +1,1 @@
+import{U as e,lt as t,st as n,ut as r}from"../chunks/BO-Twp-p.js";import{a as i}from"../chunks/B0n-nPDD.js";import{t as a}from"../chunks/CLq2hOX2.js";function o(o,s){r(s,!0);{let t=n(()=>i(`how-to-read-faster`));a(o,{get article(){return e(t)}})}t()}export{o as component};

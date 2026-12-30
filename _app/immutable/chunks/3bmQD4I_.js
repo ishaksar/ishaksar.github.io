@@ -1,0 +1,1 @@
+import{$ as e,I as t,M as n,P as r,Y as i,ft as a,k as o,nt as s,tt as c}from"./BO-Twp-p.js";var l=t(`<section class="page-column pb-s-4"><h2 class="title rule-heavy pt-s-4"> </h2> <div class="max-w-[60ch] space-y-s-2"><!></div></section>`);function u(t,u){var d=l(),f=e(d),p=c(f,!0),m=s(f,2),h=e(m);o(h,()=>u.children),a(m),a(d),i(()=>n(p,u.title)),r(t,d)}export{u as t};

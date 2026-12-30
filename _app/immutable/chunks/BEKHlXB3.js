@@ -1,0 +1,1 @@
+import{n as e}from"./BdNTWipw.js";var t=((t={},n={})=>(n.locale??e(),`The Speeedy wordmark on a pale background, with a red vertical line through it.`));export{t};

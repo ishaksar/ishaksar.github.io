@@ -1,0 +1,1 @@
+import{n as e}from"./B5Gx20dh.js";var t=`speeedy.changelogSeen`;function n(e){if(!e)return null;try{return e.getItem(t)}catch{return null}}function r(n,r=e){if(n)try{n.setItem(t,r)}catch{}}function i(e,t){return e===``||e===`dev`?!1:t!==e}export{r as n,n as r,i as t};

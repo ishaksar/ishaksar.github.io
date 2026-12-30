@@ -1,0 +1,1 @@
+import{n as e}from"./BdNTWipw.js";var t=((t={},n={})=>(n.locale??e(),`Either the link has a typo in it, or the page it named has moved.`)),n=((t={},n={})=>(n.locale??e(),`This address leads nowhere.`)),r=((t={},n={})=>(n.locale??e(),`Back to the start`)),i=((t={},n={})=>(n.locale??e(),`Page not found | Speeedy`));export{t as i,r as n,n as r,i as t};

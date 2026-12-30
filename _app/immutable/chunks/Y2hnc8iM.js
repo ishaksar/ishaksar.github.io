@@ -1,0 +1,1 @@
+function e(e){if(typeof e!=`string`)return null;let t=e.trim();if(t.length===0||t.length>35)return null;try{let e=Intl.getCanonicalLocales(t)[0]?.split(`-`)[0]?.toLowerCase();return!e||e===`und`||e.length>3?null:e}catch{return null}}var t=t=>typeof t==`string`&&e(t)===t;export{e as n,t};

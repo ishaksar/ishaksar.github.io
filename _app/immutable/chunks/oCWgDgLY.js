@@ -1,0 +1,1 @@
+import{n as e}from"./BdNTWipw.js";var t=((t={},n={})=>(n.locale??e(),`Account.`)),n=((t={},n={})=>(n.locale??e(),`This screen is a client-only shell. It loads in your browser and nothing here is indexed.`));export{t as n,n as t};

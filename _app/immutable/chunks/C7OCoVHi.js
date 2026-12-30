@@ -1,0 +1,1 @@
+var e=[`none`,`peach`,`mint`,`parchment`],t={peach:`#ffa050`,mint:`#50c88c`,parchment:`#d2b96e`},n={min:10,max:100,step:10,decimals:0},r={tint:`none`,tintIntensity:60};export{n as i,e as n,t as r,r as t};

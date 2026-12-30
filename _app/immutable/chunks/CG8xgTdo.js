@@ -1,0 +1,1 @@
+import{n as e}from"./BdNTWipw.js";var t=((t={},n={})=>(n.locale??e(),`Image`)),n=((t={},n={})=>(n.locale??e(),`Running text`));export{t as n,n as t};

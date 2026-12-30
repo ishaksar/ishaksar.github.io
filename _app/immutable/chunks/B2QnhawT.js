@@ -1,0 +1,1 @@
+import{n as e}from"./BdNTWipw.js";var t=((t={},n={})=>(n.locale??e(),`Dismiss`)),n=((t={},n={})=>(n.locale??e(),`One tap answers. Anonymous, and asked only once.`)),r=((t={},n={})=>(n.locale??e(),`Don't ask again`)),i=((t={},n={})=>(n.locale??e(),`Thanks. Your answer was sent.`));export{t as i,r as n,n as r,i as t};

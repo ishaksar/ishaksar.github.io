@@ -1,0 +1,1 @@
+import{n as e}from"./BdNTWipw.js";var t=((t={},n={})=>(n.locale??e(),`Already have Plus?`)),n=((t={},n={})=>(n.locale??e(),`Sign in`));export{t as n,n as t};

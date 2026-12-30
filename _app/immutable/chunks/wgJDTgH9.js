@@ -1,0 +1,1 @@
+import{n as e}from"./BdNTWipw.js";var t=((t={},n={})=>(n.locale??e(),`Plus needs an Account, which is one email address. We email you a 6-digit code; there is no password.`)),n=((t={},n={})=>(n.locale??e(),`Sign in`)),r=((t={},n={})=>(n.locale??e(),`Sign in.`));export{n,t as r,r as t};

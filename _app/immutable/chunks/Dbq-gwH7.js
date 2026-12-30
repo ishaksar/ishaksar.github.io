@@ -1,0 +1,1 @@
+import{U as e,at as t,it as n}from"./BO-Twp-p.js";var r=new class{#e=t(void 0);get current(){return e(this.#e)}set current(e){n(this.#e,e,!0)}owner;set(e,t){this.owner=e,this.current=t}clear(e){this.owner===e&&(this.owner=void 0,this.current=void 0)}};export{r as t};

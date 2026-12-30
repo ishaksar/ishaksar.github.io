@@ -1,0 +1,1 @@
+function e(e){let[t,n,r]=e.split(`-`).map(Number);return new Intl.DateTimeFormat(void 0,{dateStyle:`medium`}).format(new Date(t,n-1,r))}export{e as t};

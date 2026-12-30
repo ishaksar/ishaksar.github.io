@@ -1,0 +1,1 @@
+import{n as e}from"./BdNTWipw.js";var t=((t={},n={})=>(n.locale??e(),`Connect to the internet to open Lessons 3 to 7`)),n=((t,n={})=>(n.locale??e(),`Start Lesson ${t?.number}`)),r=((t,n={})=>(n.locale??e(),`Lesson ${t?.number}. ${t?.name}`)),i=((t={},n={})=>(n.locale??e(),`Try again`));export{t as i,r as n,n as r,i as t};

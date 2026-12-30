@@ -1,0 +1,1 @@
+var e=`en.es.fr.de.it.pt.nl.sv.da.no.fi.pl.cs.sk.sl.hr.sr.ru.uk.bg.tr.el.hu.ro.ar.he.hi.ja.ko.zh`.split(`.`);function t(e){try{return new Intl.DisplayNames([`en`],{type:`language`}).of(e)??e}catch{return e}}export{t as n,e as t};

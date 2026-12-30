@@ -1,0 +1,1 @@
+function e(){let e=new Map,t=new Set,n=new Set;return{played(r,i){if(!Number.isFinite(i)||i<=0)return;let a=(e.get(r)??0)+i;if(e.set(r,a),!(t.has(r)||a<30)){t.add(r);for(let e of[...n])e({voice:r,seconds:a})}},subscribe(e){return n.add(e),()=>{n.delete(e)}}}}var t,n=()=>(t??=e(),t);export{n as t};

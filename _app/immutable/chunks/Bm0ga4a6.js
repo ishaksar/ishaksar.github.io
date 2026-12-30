@@ -1,0 +1,1 @@
+import{t as e}from"./DK3Fl9T5.js";import{n as t}from"./DYlnKSSQ.js";var n=e({parseLegacyText:()=>r}),r=async e=>{let n=await t(e);return n.ok?{ok:!0,document:n.document,title:n.title,language:n.language.code}:{ok:!1}};export{n,r as t};

@@ -1,0 +1,1 @@
+import{n as e}from"./BdNTWipw.js";var t=((t={},n={})=>(n.locale??e(),`The sentence you paused in`)),n=((t={},n={})=>(n.locale??e(),`The text, paused at your place`)),r=((t={},n={})=>(n.locale??e(),`Reading position`));export{n,t as r,r as t};

@@ -1,0 +1,1 @@
+function e(){try{return window.localStorage}catch{return}}function t(){try{return window.sessionStorage}catch{return}}var n=e=>typeof e==`object`&&!!e&&!Array.isArray(e);function r(e,t){try{let n=e?.getItem(t);return n?JSON.parse(n):void 0}catch{return}}function i(e,t,n){try{e?.setItem(t,JSON.stringify(n))}catch{}}export{i as a,t as i,n,r,e as t};

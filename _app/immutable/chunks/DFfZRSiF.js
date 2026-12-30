@@ -1,0 +1,1 @@
+var e=`https://ko-fi.com/speeedy`,t=`https://github.com/sami-29/speeedy`;function n(e){let t=e!==`twa`;return{tip:t,plus:t}}var r=[`Steven C. Matthews`];function i(e,t){let n=e!==`twa`,r=n&&t;return{price:n,checkout:r,portal:n,signIn:r}}export{n as a,i,t as n,r,e as t};

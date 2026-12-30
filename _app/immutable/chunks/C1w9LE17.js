@@ -1,0 +1,1 @@
+import{n as e}from"./BdNTWipw.js";var t=((t,n={})=>(n.locale??e(),`${t?.count} words per flash`)),n=((t={},n={})=>(n.locale??e(),`Chunk width.`)),r=((t={},n={})=>(n.locale??e(),`Sprints.`));export{n,t as r,r as t};

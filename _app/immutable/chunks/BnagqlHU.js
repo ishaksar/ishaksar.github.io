@@ -1,0 +1,1 @@
+import{U as e,at as t,it as n}from"./BO-Twp-p.js";var r=new class{#e=t();get snippet(){return e(this.#e)}set snippet(e){n(this.#e,e)}};export{r as t};

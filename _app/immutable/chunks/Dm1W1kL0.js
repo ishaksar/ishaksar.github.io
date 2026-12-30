@@ -1,0 +1,1 @@
+import{n as e}from"./BdNTWipw.js";var t=((t={},n={})=>(n.locale??e(),`Speeedy can't open links. Open the page, copy its text and paste it here.`));export{t};

@@ -71,6 +71,54 @@ index 003f325..cfd10b8 100644
 +			max(var(--spacing-s-4), env(safe-area-inset-bottom));
 +	}
  </style>
+diff --git a/app/src/lib/reader/ReaderShell.svelte b/app/src/lib/reader/ReaderShell.svelte
+index b1cd915..ab5b0d3 100644
+--- a/app/src/lib/reader/ReaderShell.svelte
++++ b/app/src/lib/reader/ReaderShell.svelte
+@@ -1658,6 +1658,14 @@ const pauseView = $derived(
+ 		pointer-events: none;
+ 	}
+ 
++	/* Safari before 16 has no subgrid: the buttons take their places in .transport itself. */
++	@supports not (grid-template-columns: subgrid) {
++		.rewinds,
++		.skips {
++			display: contents;
++		}
++	}
++
+ 	.rewinds > button,
+ 	.skips > button {
+ 		pointer-events: auto;
+diff --git a/app/src/lib/reader/RsvpView.svelte b/app/src/lib/reader/RsvpView.svelte
+index 5aebf05..44dff4c 100644
+--- a/app/src/lib/reader/RsvpView.svelte
++++ b/app/src/lib/reader/RsvpView.svelte
+@@ -165,6 +165,15 @@ function holdWords(): boolean {
+ 	return true;
+ }
+ 
++// Safari before 16.4 does not know :dir() and throws on it, which breaks the whole reader.
++function isRtl(element: Element): boolean {
++	try {
++		return element.matches(":dir(rtl)");
++	} catch {
++		return getComputedStyle(element).direction === "rtl";
++	}
++}
++
+ /**
+  * Set the word smaller when a part of it is too long for its side, so the pivot letter
+  * stays on the line and no letter runs off the screen. It is measured as drawn, so a face,
+@@ -175,7 +184,7 @@ function fitWord() {
+ 	const width = stage.clientWidth;
+ 	if (width === 0) return;
+ 	const at = width * (0.5 + aids.pivotOffset / 100);
+-	const rtl = word.matches(":dir(rtl)");
++	const rtl = isRtl(word);
+ 	// The CSS build rewrites :dir() to :lang(), but a word can differ from the page.
+ 	word.toggleAttribute("data-rtl", rtl);
+ 	const mark = pivot.getBoundingClientRect();
 diff --git a/app/src/lib/reader/SettingsPanel.svelte b/app/src/lib/reader/SettingsPanel.svelte
 index 47474d1..62f3584 100644
 --- a/app/src/lib/reader/SettingsPanel.svelte

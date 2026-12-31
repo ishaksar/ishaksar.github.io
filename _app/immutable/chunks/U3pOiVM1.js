@@ -1,1 +1,0 @@
-import"./BO-Twp-p.js";import{t as e}from"./Cn3IJII9.js";function t(t){e(t,{drill:`sprints`})}export{t as default};

@@ -1,3 +1,21 @@
+diff --git a/app/src/app.css b/app/src/app.css
+index 4beafa0..f568f79 100644
+--- a/app/src/app.css
++++ b/app/src/app.css
+@@ -789,6 +789,13 @@ header,
+ 	overflow: hidden;
+ }
+ 
++/* Safari before 15.4 has no dvh. */
++@supports not (height: 100dvh) {
++	:root[data-reader] body {
++		height: 100vh;
++	}
++}
++
+ @media (width < 861px) and (max-height: 640px),
+ 	(width < 1000px) and (max-height: 480px) {
+ 	:root[data-reader] header {
 diff --git a/app/src/lib/reader/PacerView.svelte b/app/src/lib/reader/PacerView.svelte
 index 003f325..cfd10b8 100644
 --- a/app/src/lib/reader/PacerView.svelte
@@ -170,6 +188,19 @@ index 18852c1..ad49d3e 100644
  export const REWIND_STEP_RANGE: NumberRange = {
  	min: 1,
  	max: 50,
+diff --git a/app/src/routes/+layout.svelte b/app/src/routes/+layout.svelte
+index 40e35bd..625b411 100644
+--- a/app/src/routes/+layout.svelte
++++ b/app/src/routes/+layout.svelte
+@@ -1,4 +1,8 @@
+ <script lang="ts">
++// Safari before 17 (older iPads) has no popover: without this the Theme menu is always open.
++if (typeof HTMLElement !== "undefined" && !("popover" in HTMLElement.prototype)) {
++	void import("@oddbird/popover-polyfill");
++}
+ import { onMount, tick } from "svelte";
+ import "../app.css";
+ import { readerBridge } from "#lib/command/bridge.svelte.ts";
 diff --git a/app/test/reader-settings.test.ts b/app/test/reader-settings.test.ts
 index 11889bc..9986be0 100644
 --- a/app/test/reader-settings.test.ts

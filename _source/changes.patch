@@ -1,0 +1,171 @@
+diff --git a/app/src/lib/reader/PacerView.svelte b/app/src/lib/reader/PacerView.svelte
+index 003f325..d9218c7 100644
+--- a/app/src/lib/reader/PacerView.svelte
++++ b/app/src/lib/reader/PacerView.svelte
+@@ -44,6 +44,8 @@ let {
+ }: ModeProps & Extras = $props();
+ 
+ // The face, size and spacing the reader picked, as custom properties for the styles below.
++// The reader's own width and height for the running text.
++const size = $derived(aids as { textWidth?: number; textHeight?: number });
+ const textVars = $derived(
+ 	Object.entries(textStyle(aids))
+ 		.map(([name, value]) => `${name}: ${value}`)
+@@ -151,7 +153,7 @@ $effect(() => {
+ });
+ </script>
+ 
+-<div class="page-column pacer" data-page class:with-controls={below !== undefined}>
++<div class="page-column pacer" style="--pane-width: {size.textWidth ?? 52}ch; --pane-height: {size.textHeight ?? 100}%" data-page class:with-controls={below !== undefined}>
+ 	<!-- The pane scrolls, so the keyboard has to reach it (axe: scrollable-region-focusable). -->
+ 	<!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+ 	<section
+@@ -203,7 +205,7 @@ $effect(() => {
+ 	}
+ 
+ 	:global(:root[data-reader]) .pane {
+-		flex: 1 1 0;
++		flex: 0 1 var(--pane-height, 100%);
+ 		height: auto;
+ 		min-height: 6rem;
+ 	}
+@@ -266,7 +268,8 @@ $effect(() => {
+ 	.text {
+ 		display: grid;
+ 		gap: var(--spacing-s-2);
+-		max-width: 52ch;
++		width: 100%;
++		max-width: var(--pane-width, 52ch);
+ 		margin-inline: auto;
+ 		font-family: var(--aid-font, inherit);
+ 		font-size: calc(clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem) * var(--aid-size, 1));
+diff --git a/app/src/lib/reader/SettingsPanel.svelte b/app/src/lib/reader/SettingsPanel.svelte
+index 47474d1..62f3584 100644
+--- a/app/src/lib/reader/SettingsPanel.svelte
++++ b/app/src/lib/reader/SettingsPanel.svelte
+@@ -31,7 +31,9 @@ import {
+ 	savePresets,
+ 	scopePresetSnapshot,
+ } from "./presets.ts";
++import NumberRow from "./NumberRow.svelte";
+ import ReadingSettings from "./ReadingSettings.svelte";
++import { TEXT_HEIGHT_RANGE, TEXT_WIDTH_RANGE } from "./settings.ts";
+ import SpeedZones from "./SpeedZones.svelte";
+ import {
+ 	DEFAULT_READER_SETTINGS,
+@@ -434,6 +436,24 @@ function remove(preset: Preset) {
+ 		{#snippet displayRows()}
+ 			{@render jump("setting-fontFamily", m.reader_quick_font_size())}
+ 			<DisplaySettings {modeId} {settings} {onchange} used={display} />
++			{#if modeId === "pacer" || modeId === "listen" || modeId === "rsvp"}
++				<NumberRow
++					id="setting-textWidth"
++					label="Text width"
++					unit="characters"
++					value={settings.textWidth}
++					range={TEXT_WIDTH_RANGE}
++					onchange={(textWidth) => onchange({ textWidth })}
++				/>
++				<NumberRow
++					id="setting-textHeight"
++					label="Text height"
++					unit="%"
++					value={settings.textHeight}
++					range={TEXT_HEIGHT_RANGE}
++					onchange={(textHeight) => onchange({ textHeight })}
++				/>
++			{/if}
+ 		{/snippet}
+ 		{@render group("display", m.reader_group_display(), displayRows)}
+ 	{/if}
+diff --git a/app/src/lib/reader/prefs.ts b/app/src/lib/reader/prefs.ts
+index 83b098d..47a905d 100644
+--- a/app/src/lib/reader/prefs.ts
++++ b/app/src/lib/reader/prefs.ts
+@@ -17,6 +17,8 @@ import {
+ 	RAMP_LENGTH_RANGE,
+ 	RAMP_TARGET_RANGE,
+ 	REWIND_STEP_RANGE,
++	TEXT_HEIGHT_RANGE,
++	TEXT_WIDTH_RANGE,
+ 	type ReaderSettings,
+ 	SENTENCE_PAUSE_RANGE,
+ } from "./settings.ts";
+@@ -55,6 +57,8 @@ const NUMBERS = [
+ 	["rampTarget", RAMP_TARGET_RANGE],
+ 	["rampLength", RAMP_LENGTH_RANGE],
+ 	["rewindStep", REWIND_STEP_RANGE],
++	["textWidth", TEXT_WIDTH_RANGE],
++	["textHeight", TEXT_HEIGHT_RANGE],
+ 	["tintIntensity", TINT_INTENSITY_RANGE],
+ 	["pomodoroFocusMinutes", POMODORO_FOCUS_RANGE],
+ 	["pomodoroBreakMinutes", POMODORO_BREAK_RANGE],
+diff --git a/app/src/lib/reader/presets.ts b/app/src/lib/reader/presets.ts
+index 598854f..17fc3f9 100644
+--- a/app/src/lib/reader/presets.ts
++++ b/app/src/lib/reader/presets.ts
+@@ -60,6 +60,8 @@ const SETTING_GROUPS = {
+ 	showProgress: "display",
+ 	showKeytips: "display",
+ 	removeCitations: "display",
++	textWidth: "display",
++	textHeight: "display",
+ 	tint: "display",
+ 	tintIntensity: "display",
+ } satisfies Record<keyof ReaderSettings, SettingGroup>;
+diff --git a/app/src/lib/reader/settings.ts b/app/src/lib/reader/settings.ts
+index 18852c1..ad49d3e 100644
+--- a/app/src/lib/reader/settings.ts
++++ b/app/src/lib/reader/settings.ts
+@@ -50,6 +50,10 @@ export type ReaderSettings = DisplaySettings &
+ 		showKeytips: boolean;
+ 		/** Take inline citations such as "[4]" or "(Smith, 2020)" out of the next text opened. */
+ 		removeCitations: boolean;
++		/** Widest a line of running text gets, in characters (Pacer and Listen). */
++		textWidth: number;
++		/** How much of the free height the running text takes, in percent. */
++		textHeight: number;
+ 	} & TintSettings;
+ 
+ export const PAUSE_VIEWS = ["focus", "context", "fulltext"] as const;
+@@ -75,6 +79,8 @@ export const DEFAULT_READER_SETTINGS: ReaderSettings = {
+ 	showProgress: true,
+ 	showKeytips: true,
+ 	removeCitations: false,
++	textWidth: 52,
++	textHeight: 100,
+ 	...DEFAULT_TINT_SETTINGS,
+ };
+ 
+@@ -126,6 +132,18 @@ export const RAMP_LENGTH_RANGE: NumberRange = {
+ 	step: 10,
+ 	decimals: 0,
+ };
++export const TEXT_WIDTH_RANGE: NumberRange = {
++	min: 20,
++	max: 120,
++	step: 4,
++	decimals: 0,
++};
++export const TEXT_HEIGHT_RANGE: NumberRange = {
++	min: 30,
++	max: 100,
++	step: 10,
++	decimals: 0,
++};
+ export const REWIND_STEP_RANGE: NumberRange = {
+ 	min: 1,
+ 	max: 50,
+diff --git a/app/test/reader-settings.test.ts b/app/test/reader-settings.test.ts
+index 11889bc..9986be0 100644
+--- a/app/test/reader-settings.test.ts
++++ b/app/test/reader-settings.test.ts
+@@ -38,6 +38,8 @@ describe("reader settings", () => {
+ 			showProgress: true,
+ 			showKeytips: true,
+ 			removeCitations: false,
++			textWidth: 52,
++			textHeight: 100,
+ 			tint: "none",
+ 			tintIntensity: 60,
+ 			pomodoro: false,

@@ -1,0 +1,1 @@
+import"./BO-Twp-p.js";import{t as e}from"./BPqXR8zG.js";function t(t){e(t,{drill:`chunk-width`})}export{t as default};

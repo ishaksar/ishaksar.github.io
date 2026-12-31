@@ -183,3 +183,101 @@ index 11889bc..9986be0 100644
  			tint: "none",
  			tintIntensity: 60,
  			pomodoro: false,
+diff --git a/packages/parsers/package.json b/packages/parsers/package.json
+index 8cf8707..4458214 100644
+--- a/packages/parsers/package.json
++++ b/packages/parsers/package.json
+@@ -17,6 +17,7 @@
+ 	},
+ 	"dependencies": {
+ 		"@speeedy/contracts": "workspace:*",
++		"fflate": "0.8.4",
+ 		"htmlparser2": "12.0.0",
+ 		"pdfjs-dist": "6.4.299"
+ 	},
+diff --git a/packages/parsers/src/zip.ts b/packages/parsers/src/zip.ts
+index 50781d7..b078054 100644
+--- a/packages/parsers/src/zip.ts
++++ b/packages/parsers/src/zip.ts
+@@ -192,13 +192,47 @@ export function openZip(bytes: Uint8Array): ZipArchive {
+ 	};
+ }
+ 
++/** The same as inflateRaw, in script, for a browser without DecompressionStream. */
++async function inflateInScript(
++	data: Uint8Array,
++	limit: number,
++): Promise<Uint8Array> {
++	const { Inflate } = await import("fflate");
++	const chunks: Uint8Array[] = [];
++	let total = 0;
++	const inflate = new Inflate((chunk) => {
++		total += chunk.length;
++		if (total > limit) throw tooBig();
++		chunks.push(chunk);
++	});
++	try {
++		let at = 0;
++		do {
++			const end = at + INPUT_SLICE;
++			inflate.push(data.subarray(at, end), end >= data.length);
++			at = end;
++		} while (at < data.length);
++	} catch (error) {
++		if (error instanceof ParseFailure) throw error;
++		throw unsupported();
++	}
++	const out = new Uint8Array(total);
++	let at = 0;
++	for (const chunk of chunks) {
++		out.set(chunk, at);
++		at += chunk.length;
++	}
++	return out;
++}
++
+ /** Inflate a raw deflate stream, stopping as soon as the output passes `limit` bytes. */
+ async function inflateRaw(
+ 	data: Uint8Array,
+ 	limit: number,
+ ): Promise<Uint8Array> {
++	// Safari before 16.4 (older iPads) has no DecompressionStream.
+ 	if (typeof DecompressionStream === "undefined") {
+-		throw unsupported("This browser cannot open Word files. Try a newer one.");
++		return inflateInScript(data, limit);
+ 	}
+ 	const stream = new DecompressionStream("deflate-raw");
+ 	const writer = stream.writable.getWriter();
+diff --git a/pnpm-lock.yaml b/pnpm-lock.yaml
+index eaef02e..2355531 100644
+--- a/pnpm-lock.yaml
++++ b/pnpm-lock.yaml
+@@ -444,6 +444,9 @@ importers:
+       '@speeedy/contracts':
+         specifier: workspace:*
+         version: link:../contracts
++      fflate:
++        specifier: 0.8.4
++        version: 0.8.4
+       htmlparser2:
+         specifier: 12.0.0
+         version: 12.0.0
+@@ -3302,6 +3305,9 @@ packages:
+   fflate@0.8.3:
+     resolution: {integrity: sha512-tbZNuJrLwGUp3zshBtdy4W+ORxZuIh8a5ilyIEQDC5rY1f3U20JMry0Ll3WBzU58EZKsEuJFXhb5gwv8CsPvgA==}
+ 
++  fflate@0.8.4:
++    resolution: {integrity: sha512-31zLjOeUJqsPvFbeH42HtJbWsD1yuoqmx8qkBr34rC7FbWbN8R8wdFydoXLcT2zM+LjOdXZxUQ6e7lcub5vuoQ==}
++
+   filelist@1.0.6:
+     resolution: {integrity: sha512-5giy2PkLYY1cP39p17Ech+2xlpTRL9HLspOfEgm0L6CwBXBTgsK5ou0JtzYuepxkaQ/tvhCFIJ5uXo0OrM2DxA==}
+ 
+@@ -7344,6 +7350,8 @@ snapshots:
+ 
+   fflate@0.8.3: {}
+ 
++  fflate@0.8.4: {}
++
+   filelist@1.0.6:
+     dependencies:
+       minimatch: 5.1.9

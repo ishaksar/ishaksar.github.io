@@ -1,5 +1,5 @@
 diff --git a/app/src/lib/reader/PacerView.svelte b/app/src/lib/reader/PacerView.svelte
-index 003f325..d9218c7 100644
+index 003f325..cfd10b8 100644
 --- a/app/src/lib/reader/PacerView.svelte
 +++ b/app/src/lib/reader/PacerView.svelte
 @@ -44,6 +44,8 @@ let {
@@ -39,6 +39,20 @@ index 003f325..d9218c7 100644
  		margin-inline: auto;
  		font-family: var(--aid-font, inherit);
  		font-size: calc(clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem) * var(--aid-size, 1));
+@@ -411,4 +414,13 @@ $effect(() => {
+ 	.text :global([data-kind="image-placeholder"] .alt) {
+ 		margin: var(--spacing-s-1) 0 0;
+ 	}
++
++	/* In focus the text window sits in the middle of the screen, not under the hidden bars. */
++	:global(:root[data-reader][data-focus="on"]) .pacer {
++		position: fixed;
++		inset: 0;
++		justify-content: center;
++		padding: max(var(--spacing-s-4), env(safe-area-inset-top)) var(--spacing-gutter)
++			max(var(--spacing-s-4), env(safe-area-inset-bottom));
++	}
+ </style>
 diff --git a/app/src/lib/reader/SettingsPanel.svelte b/app/src/lib/reader/SettingsPanel.svelte
 index 47474d1..62f3584 100644
 --- a/app/src/lib/reader/SettingsPanel.svelte

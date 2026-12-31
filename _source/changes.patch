@@ -170,6 +170,204 @@ index 47474d1..62f3584 100644
  		{/snippet}
  		{@render group("display", m.reader_group_display(), displayRows)}
  	{/if}
+diff --git a/app/src/lib/reader/pacer/dom.ts b/app/src/lib/reader/pacer/dom.ts
+index b25bf9a..3586729 100644
+--- a/app/src/lib/reader/pacer/dom.ts
++++ b/app/src/lib/reader/pacer/dom.ts
+@@ -21,6 +21,14 @@ const KEEP_TO = 0.7;
+ const PLACE_AT = 0.3;
+ /** The window is renewed when the Frame comes this close to its edge (and it is not the text's edge). */
+ const WINDOW_MARGIN = 600;
++/**
++ * A long book is drawn a stretch at a time: an old tablet freezes on tens of thousands of
++ * words. These are characters of text drawn behind and ahead of the reader.
++ */
++const DRAW_BEHIND = 4_000;
++const DRAW_AHEAD = 12_000;
++/** A new stretch is drawn when the reader comes this close to the end of the drawn one. */
++const DRAW_MARGIN = 2_000;
+ 
+ export type PacerLabels = {
+ 	/** The word that marks an image's place. */
+@@ -169,42 +177,70 @@ export function renderPacer(
+ ): PacerDom {
+ 	const markers = listMarkers(doc.blocks);
+ 	const starts = listStarts(doc.blocks);
+-	const elements: HTMLElement[] = [];
+-	const texts: HTMLElement[] = [];
+-	const fragment = document.createDocumentFragment();
+-	let list: HTMLElement | null = null;
+-	for (const [index, block] of doc.blocks.entries()) {
+-		const { element, text } = createBlock(
+-			block,
+-			index,
+-			markers[index] ?? null,
+-			labels,
+-		);
+-		text.dir = "auto";
+-		fill(text, flatPieces(block), null);
+-		elements.push(element);
+-		texts.push(text);
+-		if (block.kind === "list-item") {
+-			if (starts[index] || !list) {
+-				list = document.createElement("div");
+-				list.setAttribute("role", "list");
+-				list.dataset.list = "";
+-				fragment.append(list);
++	const lengths = doc.blocks.map((block) => blockText(block).length);
++	const count = doc.blocks.length;
++	// Both are indexed by block, and only hold the blocks drawn now.
++	let elements: HTMLElement[] = [];
++	let texts: HTMLElement[] = [];
++	let drawnFrom = 0;
++	let drawnTo = 0;
++
++	/** The block `chars` characters before or after `index`. */
++	const reach = (index: number, chars: number, step: 1 | -1) => {
++		let at = index;
++		let left = chars;
++		while (left > 0 && at + step >= 0 && at + step < count) {
++			at += step;
++			left -= lengths[at] ?? 0;
++		}
++		return at;
++	};
++
++	const draw = (from: number, to: number) => {
++		elements = [];
++		texts = [];
++		const fragment = document.createDocumentFragment();
++		let list: HTMLElement | null = null;
++		for (let index = from; index < to; index++) {
++			const block = doc.blocks[index] as Block;
++			const { element, text } = createBlock(
++				block,
++				index,
++				markers[index] ?? null,
++				labels,
++			);
++			text.dir = "auto";
++			fill(text, flatPieces(block), null);
++			elements[index] = element;
++			texts[index] = text;
++			if (block.kind === "list-item") {
++				if (starts[index] || !list) {
++					list = document.createElement("div");
++					list.setAttribute("role", "list");
++					list.dataset.list = "";
++					fragment.append(list);
++				}
++				list.append(element);
++			} else {
++				list = null;
++				fragment.append(element);
+ 			}
+-			list.append(element);
+-		} else {
+-			list = null;
+-			fragment.append(element);
+ 		}
+-	}
+-	root.replaceChildren(fragment);
++		drawnFrom = from;
++		drawnTo = to;
++		root.replaceChildren(fragment);
++	};
++
++	const drawAround = (index: number) =>
++		draw(reach(index, DRAW_BEHIND, -1), reach(index, DRAW_AHEAD, 1) + 1);
++	if (count > 0) drawAround(0);
+ 
+ 	let active: Active | undefined;
+ 	let readUntil = 0;
+ 	let reader: PacerRange | undefined;
+ 
+ 	const setRead = (until: number) => {
+-		const to = Math.min(Math.max(until, 0), elements.length);
++		const to = Math.min(Math.max(until, 0), count);
+ 		for (let i = Math.min(readUntil, to); i < Math.max(readUntil, to); i++) {
+ 			const element = elements[i];
+ 			if (!element) continue;
+@@ -276,6 +312,52 @@ export function renderPacer(
+ 		);
+ 	};
+ 
++	/** Draw another stretch, keeping the line the reader is looking at where it is. */
++	const redraw = (around: number) => {
++		const box = pane.getBoundingClientRect();
++		const seen = elements.find(
++			(element) => element && element.getBoundingClientRect().bottom > box.top,
++		);
++		const anchor = seen ? Number(seen.dataset.block) : undefined;
++		const before = seen?.getBoundingClientRect().top;
++		const was = active;
++		drawAround(around);
++		for (let i = drawnFrom; i < Math.min(readUntil, drawnTo); i++) {
++			const element = elements[i];
++			if (element) element.dataset.read = "";
++		}
++		active = undefined;
++		if (was && reader && texts[was.index]) {
++			activate(was.index, reader.from);
++			const now = active as Active | undefined;
++			if (now) {
++				const { lo, hi } = overlapping(now.inner, reader.from, reader.to);
++				mark(now, lo, hi);
++			}
++		}
++		const after =
++			anchor === undefined
++				? undefined
++				: elements[anchor]?.getBoundingClientRect().top;
++		if (before !== undefined && after !== undefined) {
++			pane.scrollTop += after - before;
++		}
++	};
++
++	// Scrolling by hand to the edge of the drawn text brings the next stretch.
++	const onScroll = () => {
++		const { scrollTop, scrollHeight, clientHeight } = pane;
++		if (clientHeight === 0) return;
++		if (drawnTo < count && scrollHeight - scrollTop - clientHeight < clientHeight) {
++			redraw(reach(drawnTo - 1, DRAW_BEHIND, -1));
++		} else if (drawnFrom > 0 && scrollTop < clientHeight / 2) {
++			redraw(drawnFrom);
++		}
++	};
++	if (lengths.reduce((sum, length) => sum + length, 0) > DRAW_AHEAD) {
++		pane.addEventListener("scroll", onScroll, { passive: true });
++	}
++
+ 	return {
+ 		show(range) {
+ 			reader = range;
+@@ -287,6 +369,18 @@ export function renderPacer(
+ 			) {
+ 				deactivate();
+ 			}
++			// Outside the drawn stretch, or close to its end: draw around the reader.
++			if (
++				index < drawnFrom ||
++				index >= drawnTo ||
++				(drawnTo < count &&
++					reach(index, DRAW_MARGIN, 1) >= drawnTo - 1 &&
++					reach(index, DRAW_AHEAD, 1) + 1 > drawnTo)
++			) {
++				active = undefined;
++				drawAround(index);
++				readUntil = 0;
++			}
+ 			setRead(index);
+ 			if (!active) activate(index, range.from);
+ 			if (!active) return;
+@@ -296,6 +390,7 @@ export function renderPacer(
+ 		},
+ 		reveal,
+ 		dispose() {
++			pane.removeEventListener("scroll", onScroll);
+ 			active = undefined;
+ 			root.replaceChildren();
+ 		},
 diff --git a/app/src/lib/reader/prefs.ts b/app/src/lib/reader/prefs.ts
 index 83b098d..47a905d 100644
 --- a/app/src/lib/reader/prefs.ts
